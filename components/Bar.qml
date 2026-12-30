@@ -115,4 +115,11 @@ PanelWindow {
             }
         }
     }
+
+    MouseArea {
+        id: mouseArea
+        anchors.fill: parent
+        // hoverEnabled: true
+        z: -1
+    }
 }
