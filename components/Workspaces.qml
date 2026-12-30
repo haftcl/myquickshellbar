@@ -11,6 +11,19 @@ BarComponent {
 
     property ShellScreen targetScreen: area.panel.screen
 
+    // Lee el prefijo "[proyecto]" que wezterm pone en el título (ver wezterm.lua)
+    function projectNameFor(ws) {
+        if (!/^F[1-5]$/.test(ws.name))
+            return "";
+
+        const names = ws.toplevels.values
+            .filter(w => w.wayland?.appId === "org.wezfurlong.wezterm")
+            .map(w => w.title.match(/^\[([^\]]+)\]/)?.[1])
+            .filter(name => name);
+
+        return [...new Set(names)].join(" · ");
+    }
+
     RowLayout {
         id: layout
         anchors.centerIn: parent
@@ -28,8 +41,10 @@ BarComponent {
             delegate: Rectangle {
                 required property HyprlandWorkspace modelData
                 property bool isActive: modelData.active
+                // Proyecto abierto en wezterm, solo en los workspaces de trabajo (F1..F5)
+                readonly property string projectName: root.projectNameFor(modelData)
 
-                implicitWidth: root.calculateHeight(root.implicitHeight)
+                implicitWidth: projectName ? content.implicitWidth + App.Theme.componentPadding * 2 : root.calculateHeight(root.implicitHeight)
                 implicitHeight: root.calculateHeight(root.implicitHeight)
                 radius: App.Theme.areaRadius
 
@@ -51,13 +66,28 @@ BarComponent {
                     color: parent.isActive ? App.Theme.activeFontColor : App.Theme.fontColor
                 }
 
-                BarText {
+                RowLayout {
+                    id: content
                     anchors.centerIn: parent
                     visible: parent.modelData.name !== "8"
-                    text: App.Theme.workspacesIconMap[parent.modelData.name] ?? parent.modelData.name
-                    color: parent.isActive ? App.Theme.activeFontColor : App.Theme.fontColor
-                    font.pixelSize: App.Theme.workspacesIconMap[parent.modelData.name] ? App.Theme.iconSize : App.Theme.fontSize
-                    font.bold: App.Theme.workspacesIconMap[parent.modelData.name] ? false : true
+                    spacing: App.Theme.iconSpacing
+
+                    BarText {
+                        readonly property string wsName: content.parent.modelData.name
+                        text: App.Theme.workspacesIconMap[wsName] ?? wsName
+                        color: content.parent.isActive ? App.Theme.activeFontColor : App.Theme.fontColor
+                        font.pixelSize: App.Theme.workspacesIconMap[wsName] ? App.Theme.iconSize : App.Theme.fontSize
+                        font.bold: App.Theme.workspacesIconMap[wsName] ? false : true
+                    }
+
+                    BarText {
+                        visible: text !== ""
+                        text: content.parent.projectName
+                        textFormat: Text.PlainText
+                        color: content.parent.isActive ? App.Theme.activeFontColor : App.Theme.fontColor
+                        elide: Text.ElideRight
+                        Layout.maximumWidth: App.Theme.workspaceLabelMaxWidth
+                    }
                 }
 
                 MouseArea {

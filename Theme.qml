@@ -17,6 +17,7 @@ QtObject {
     readonly property int barHeight: 30
     readonly property int mediaMaxWidth: 300
     readonly property int iconWidth: 25
+    readonly property int workspaceLabelMaxWidth: 100
 
     // Spacing
     readonly property int barPadding: 2
@@ -108,6 +109,11 @@ QtObject {
             "discord": "",
             "8": "",
             "9": "",
+            "F1": "󰘬¹",
+            "F2": "󰘬²",
+            "F3": "󰘬³",
+            "F4": "󰘬⁴",
+            "F5": "󰘬⁵",
             "default": ""
         })
 
