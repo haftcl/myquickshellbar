@@ -45,8 +45,15 @@ BarComponent {
                     }
                 }
 
+                HttplandIcon {
+                    anchors.centerIn: parent
+                    visible: parent.modelData.name === "8"
+                    color: parent.isActive ? App.Theme.activeFontColor : App.Theme.fontColor
+                }
+
                 BarText {
                     anchors.centerIn: parent
+                    visible: parent.modelData.name !== "8"
                     text: App.Theme.workspacesIconMap[parent.modelData.name] ?? parent.modelData.name
                     color: parent.isActive ? App.Theme.activeFontColor : App.Theme.fontColor
                     font.pixelSize: App.Theme.workspacesIconMap[parent.modelData.name] ? App.Theme.iconSize : App.Theme.fontSize

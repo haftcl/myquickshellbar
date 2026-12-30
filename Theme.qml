@@ -22,15 +22,15 @@ QtObject {
     readonly property int barPadding: 2
     readonly property int barMarginTop: 2
     readonly property int barMarginBottom: 5
-    readonly property int barMarginLeft: 2
-    readonly property int barMarginRight: 2
+    readonly property int barMarginLeft: 0
+    readonly property int barMarginRight: 0
     readonly property int areaLeftRightPadding: 10
     readonly property int componentSpacing: 5
     readonly property int componentPadding: 10
     readonly property int iconSpacing: 3
 
     // Radius
-    readonly property int barRadius: 7
+    readonly property int barRadius: 5
     readonly property int areaRadius: 10
     readonly property int iconRadius: 20
 
